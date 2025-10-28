@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détection de Documents</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Détection de Documents</h1>
+            <p>Analyse intelligente de documents et cartes d'identité</p>
+            <div class="status">
+                ✅ Mode Simulation Activé
+            </div>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" accept="image/*" hidden>
+                <div class="upload-content">
+                    <span class="upload-icon">📁</span>
+                    <h3>Cliquez pour sélectionner une image</h3>
+                    <p>Formats supportés: JPG, PNG, JPEG, GIF</p>
+                </div>
+            </div>
+            
+            <button id="analyzeBtn" class="analyze-btn" disabled>Analyser l'image</button>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <h2>Résultats de l'analyse</h2>
+            
+            <div id="documentType" class="document-type"></div>
+            
+            <div class="images-comparison">
+                <div class="image-container">
+                    <h3>Image originale</h3>
+                    <img id="originalImage" src="" alt="Image originale">
+                </div>
+                <div class="image-container">
+                    <h3>Résultat analyse</h3>
+                    <img id="detectedImage" src="" alt="Image analysée">
+                </div>
+            </div>
+
+            <div class="detections-info">
+                <h3>Détections trouvées: <span id="detectionCount">0</span></h3>
+                <div id="detectionsList" class="detections-list"></div>
+            </div>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyse en cours...</p>
+        </div>
+
+        <div id="error" class="error" style="display: none;"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
